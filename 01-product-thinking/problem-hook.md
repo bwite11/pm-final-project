@@ -1,7 +1,7 @@
 # Problem Hook & Value Proposition (Module 1)
 
 ## Responses
-- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic Velocity - auditing a complex B2B logistics suite that has become an administrative burden fro frontline coordinators and restoring speed and usability.
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic Velocity - auditing a complex B2B logistics suite that has become an administrative burden for frontline coordinators and restoring speed and usability.
 - **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** If we do nothing for 12 months, the company will lose enterprise accounts to leaner, easier to use rivals as frontline coordinators experience growing administrative friction, slower execution, and lower satisfaction with the platform.
 - **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The user is currently forced to rely on outside workarounds, like manual spreadsheets, side notes, or extra back and forth check ins, to track tasks and get work done quickly because navigating the over built platform slows down their frontline workflow.
 - **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We must solve rising account loss to competition by addressing the slow, overly complex workflows and heavy administrative burdens that are frustrating frontline coordinators every day.
