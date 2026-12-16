@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteLogic Velocity — Interactive Feature Roadmap</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --card: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --now: #10b981;
+      --next: #3b82f6;
+      --later: #a855f7;
+      --cut: #ef4444;
+      --qw-bg: rgba(16, 185, 129, 0.16);
+      --qw-text: #34d399;
+      --mp-bg: rgba(59, 130, 246, 0.16);
+      --mp-text: #60a5fa;
+      --fi-bg: rgba(168, 85, 247, 0.16);
+      --fi-text: #c084fc;
+      --ts-bg: rgba(239, 68, 68, 0.16);
+      --ts-text: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 24px 48px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--now);
+      margin-bottom: 4px;
+    }
+
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: #64748b; }
+    .filter-btn.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+
+    .anchors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+
+    .anchor-item span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .board { grid-template-columns: 1fr; }
+    }
+
+    .lane {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lane-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-now { background: var(--now); }
+    .dot-next { background: var(--next); }
+    .dot-later { background: var(--later); }
+    .dot-cut { background: var(--cut); }
+
+    .lane-meta { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-2px); border-color: #64748b; }
+    .card.hidden { display: none; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-id {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #1e293b;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-qw { background: var(--qw-bg); color: var(--qw-text); }
+    .badge-mp { background: var(--mp-bg); color: var(--mp-text); }
+    .badge-fi { background: var(--fi-bg); color: var(--fi-text); }
+    .badge-ts { background: var(--ts-bg); color: var(--ts-text); }
+
+    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #cbd5e1; }
+
+    .scores {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #1e293b;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cut-section {
+      background: rgba(239, 68, 68, 0.06);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .cut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .modal-body p { font-size: 14px; color: #e2e8f0; margin-bottom: 12px; }
+    .modal-meta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">RouteLogic Velocity · Product Roadmap</div>
+        <h1>Dynamic Feature Roadmap</h1>
+        <p class="subtitle">Team: 2 Engineers + 1 Designer + 1 CS Lead · Scope: 4-Week Pilot across 3 Enterprise Accounts</p>
+      </div>
+      <div class="controls" aria-label="Filter by quadrant">
+        <button class="filter-btn active" data-filter="all">All Features (10)</button>
+        <button class="filter-btn" data-filter="qw">Quick Wins</button>
+        <button class="filter-btn" data-filter="mp">Major Projects</button>
+        <button class="filter-btn" data-filter="fi">Fill-Ins</button>
+        <button class="filter-btn" data-filter="ts">Cut / Time Sinkers</button>
+      </div>
+    </header>
+
+    <section class="anchors">
+      <div class="anchor-item"><span>Primary Persona</span>Field Delivery Driver (Mobile App)</div>
+      <div class="anchor-item"><span>Moment of Misery</span>3-tap delivery & buried actions pushing SMS workarounds</div>
+      <div class="anchor-item"><span>Primary Metric</span>+25% in-app stop completions / -40% SMS workarounds</div>
+      <div class="anchor-item"><span>Guardrail</span>Core Dispatch CSAT ≥ 4.3 & live-board stability</div>
+    </section>
+
+    <main class="board">
+      <!-- NOW LANE -->
+      <section class="lane">
+        <div class="lane-header">
+          <div class="lane-title"><span class="dot dot-now"></span> NOW</div>
+          <div class="lane-meta">4-Week Pilot Sprint</div>
+        </div>
+
+        <article class="card" data-quadrant="qw" data-lane="NOW (4-Week Pilot)" data-origin="M3 Data" data-score="Value 5 / Effort 2">
+          <div class="card-top">
+            <span class="card-id">B1</span>
+            <span class="badge badge-qw">Quick Win</span>
+          </div>
+          <h3>One-Click Compliance Checklist</h3>
+          <p>Collapses the high-friction compliance step (64% daily driver usage, 2.8 CSAT) into a smart pre-filled form.</p>
+          <div class="scores"><span>Value: 5/5</span><span>Effort: 2/5</span></div>
+        </article>
+
+        <article class="card" data-quadrant="qw" data-lane="NOW (4-Week Pilot)" data-origin="M2 Interview (Overridden ↑)" data-score="Value 5 / Effort 2">
+          <div class="card-top">
+            <span class="card-id">B6</span>
+            <span class="badge badge-qw">Quick Win</span>
+          </div>
+          <h3>Driver Alert Notifications</h3>
+          <p>Pushes real-time route changes and compliance flags directly to drivers, replacing manual SMS/WhatsApp check-ins.</p>
+          <div class="scores"><span>Value: 5/5</span><span>Effort: 2/5</span></div>
+        </article>
+
+        <article class="card" data-quadrant="qw" data-lane="NOW (4-Week Pilot)" data-origin="M3 Funnel (Overridden ↑)" data-score="Value 4 / Effort 1">
+          <div class="card-top">
+            <span class="card-id">B5</span>
+            <span class="badge badge-qw">Quick Win</span>
+          </div>
+          <h3>Step Progress Indicator</h3>
+          <p>Gives clear visual progress through core workflow steps so drivers stay oriented without digging through nested menus.</p>
+          <div class="scores"><span>Value: 4/5</span><span>Effort: 1/5</span></div>
+        </article>
+      </section>
+
+      <!-- NEXT LANE -->
+      <section class="lane">
+        <div class="lane-header">
+          <div class="lane-title"><span class="dot dot-next"></span> NEXT</div>
+          <div class="lane-meta">Following 1–2 Sprints</div>
+        </div>
+
+        <article class="card" data-quadrant="mp" data-lane="NEXT (Following 1–2 Sprints)" data-origin="M3 Data" data-score="Value 4 / Effort 3">
+          <div class="card-top">
+            <span class="card-id">B2</span>
+            <span class="badge badge-mp">Major Project</span>
+          </div>
+          <h3>Smart Daily Report Auto-Fill</h3>
+          <p>Addresses low Driver Reporting CSAT (1.1) by pre-populating end-of-shift reports for one-tap review and submission.</p>
+          <div class="scores"><span>Value: 4/5</span><span>Effort: 3/5</span></div>
+        </article>
+
+        <article class="card" data-quadrant="mp" data-lane="NEXT (Following 1–2 Sprints)" data-origin="M2 Journey" data-score="Value 3 / Effort 4">
+          <div class="card-top">
+            <span class="card-id">B4</span>
+            <span class="badge badge-mp">Major Project</span>
+          </div>
+          <h3>Mobile-First Coordinator Dashboard</h3>
+          <p>Streamlines coordinator dispatch, compliance, and handoff into 2 taps once the 4-week driver pilot validates core speed.</p>
+          <div class="scores"><span>Value: 3/5</span><span>Effort: 4/5</span></div>
+        </article>
+      </section>
+
+      <!-- LATER LANE -->
+      <section class="lane">
+        <div class="lane-header">
+          <div class="lane-title"><span class="dot dot-later"></span> LATER</div>
+          <div class="lane-meta">Backlog</div>
+        </div>
+
+        <article class="card" data-quadrant="fi" data-lane="LATER (Backlog)" data-origin="M2 UXR" data-score="Value 3 / Effort 3">
+          <div class="card-top">
+            <span class="card-id">B3</span>
+            <span class="badge badge-fi">Fill-In</span>
+          </div>
+          <h3>Shift Handoff Wizard</h3>
+          <p>Guided end-of-shift handoff flow saving ~6.8 min/day, sequenced after active mid-route stop and compliance improvements.</p>
+          <div class="scores"><span>Value: 3/5</span><span>Effort: 3/5</span></div>
+        </article>
+
+        <article class="card" data-quadrant="fi" data-lane="LATER (Backlog)" data-origin="Legal / CS" data-score="Value 2 / Effort 2">
+          <div class="card-top">
+            <span class="card-id">B9</span>
+            <span class="badge badge-fi">Fill-In</span>
+          </div>
+          <h3>Compliance Audit Trail Export</h3>
+          <p>One-click PDF export for regulatory audits; helpful for Legal/CS teams but does not reduce active-route driver taps.</p>
+          <div class="scores"><span>Value: 2/5</span><span>Effort: 2/5</span></div>
+        </article>
+
+        <article class="card" data-quadrant="fi" data-lane="LATER (Backlog)" data-origin="CS" data-score="Value 2 / Effort 2">
+          <div class="card-top">
+            <span class="card-id">B10</span>
+            <span class="badge badge-fi">Fill-In</span>
+          </div>
+          <h3>In-App Coordinator Training</h3>
+          <p>Guided onboarding for new coordinators, secondary to removing underlying workflow friction for experienced daily staff.</p>
+          <div class="scores"><span>Value: 2/5</span><span>Effort: 2/5</span></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- CUT LIST -->
+    <section class="cut-section">
+      <div class="lane-header" style="border-color: rgba(239,68,68,0.3);">
+        <div class="lane-title"><span class="dot dot-cut"></span> CUT LIST — Out of Scope</div>
+        <div class="lane-meta">Protecting the 4-Week Pilot from Scope Creep</div>
+      </div>
+
+      <div class="cut-grid">
+        <article class="card" data-quadrant="ts" data-lane="CUT LIST" data-origin="M3 Adoption (Overridden ↓)" data-score="Value 1 / Effort 4">
+          <div class="card-top">
+            <span class="card-id">B7</span>
+            <span class="badge badge-ts">Time Sinker</span>
+          </div>
+          <h3>Contextual AI ETA Display</h3>
+          <p>Only 11% driver adoption and 2.1 CSAT; adds interface clutter without speeding up stop completion.</p>
+          <div class="scores"><span>Value: 1/5</span><span>Effort: 4/5</span></div>
+        </article>
+
+        <article class="card" data-quadrant="ts" data-lane="CUT LIST" data-origin="Sales Request (Overridden ↓)" data-score="Value 1 / Effort 4">
+          <div class="card-top">
+            <span class="card-id">B8</span>
+            <span class="badge badge-ts">Time Sinker</span>
+          </div>
+          <h3>Fleet Analytics Manager View</h3>
+          <p>Sales-requested executive dashboard for managers (already 4.5 Reporting CSAT) that distracts our 2-engineer pilot from frontline speed.</p>
+          <div class="scores"><span>Value: 1/5</span><span>Effort: 4/5</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Interactive Card Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="modalLane">LANE</div>
+          <h2 id="modalTitle" style="font-size: 19px;">Feature Title</h2>
+        </div>
+        <button class="close-btn" id="closeModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.quadrant === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const backdrop = document.getElementById('modalBackdrop');
+    const closeModal = document.getElementById('closeModal');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.querySelector('.card-id').textContent;
+        const title = card.querySelector('h3').textContent;
+        const desc = card.querySelector('p').textContent;
+        document.getElementById('modalLane').textContent = `${id} · ${card.dataset.lane}`;
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalDesc').textContent = desc;
+        document.getElementById('modalMeta').textContent = `Score: ${card.dataset.score} · Origin: ${card.dataset.origin}`;
+        backdrop.classList.add('open');
+      });
+    });
+
+    closeModal.addEventListener('click', () => backdrop.classList.remove('open'));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
