@@ -1,33 +1,28 @@
 # Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md`, part of your submission.
-> Do the lab in the **Module 3 · Lab Guide** (linked from the Module 3 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
 ## Pre-work · Hypothesis check
-- **Role: who you are solving for (from Module 2):** _(not filled in)_
-- **Goal: what this user is ultimately trying to achieve:** _(not filled in)_
-- **Friction / moment of misery: the specific pain blocking their goal:** _(not filled in)_
-- **Current workaround: the external tool or manual process they rely on (Module 2):** _(not filled in)_
-- **Problem hook: your one-sentence framing of the business crisis (Module 1):** _(not filled in)_
-- **Value proposition: the outcome your initiative promised to deliver (Module 1):** _(not filled in)_
+- **Role , who you are solving for (from M2):** Field delivery driver using the RouteLogic mobile app to complete assigned stops on active routes.
+- **Goal , what this user is ultimately trying to achieve:** Start routes, log deliveries, and report failed drops quickly and accurately without breaking pace.
+- **Friction / moment of misery , the specific pain blocking their goal:** Core daily actions are buried 2-3 menus deep and marking a stop delivered takes 3 taps across 3 screens without a streamlined home screen. This is a hurdle that feels even sharper in bad weather or with hands full of deliveries, pushing drivers to text dispatch instead.
+- **Current workaround , the external tool or manual process they rely on (M2):** Sending SMS/text messages or calling dispatchers with stop updates, plus keeping manual side notes insteead of logging actions in the app.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** Protect enterprise retention against leaner competitors by simplifying over-engineered core workflows and surfacing buried daily actions that force frontline staff onto manual workarounds every shift.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline coordinators and drivers, and the enterprise accounts that depend on them, we will deliver a faster, streamlined workflow that cuts manual friction, making launch urgent now to stop churn before renewals hit.
 
 ## Read your data snapshots
-- **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
-- **Retention patterns: do they match the workaround your persona used?:** _(not filled in)_
-- **LTV gap and content mix: do they confirm the moment of misery your persona described?:** _(not filled in)_
-- **Tool adoption: does low adoption confirm your persona is burdened by tools they do not use?:** _(not filled in)_
-- **Workflow data: does it match the manual process you documented in Module 2?:** _(not filled in)_
-- **CSAT heatmap: which cell maps most directly to your persona's friction?:** _(not filled in)_
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** n/a
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** n/a
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** n/a
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Yes—for drivers, low daily adoption on tools like Shift Scheduling (15%) and AI Predictive ETAs (11%) alongside heavy use of Live-Dispatch Board (88%), Route Optimizer (72%), and Compliance Checklist (64%) supports keeping focus on core daily workflows rather than extra feature clutter. At the same time, the 42% coordinator adoption on Shift Scheduling shows coordinators also face tool gaps, so I am sticking with drivers as my primary persona to stay focused on my #1 problem hook while noting that coordinators need follow-up work later.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** Snapshot 2 is measuring the Coordinator Daily Dispatch Workflow, not the Driver's stop-completion flow—so a slow coordinator compliance check (14.6 min vs. 3.0 min benchmark) or a 69% drop-off after route assignment doesn't disprove the driver pain point (3 taps to mark delivered, core actions buried 2–3 menus deep, and texting dispatch instead). While the coordinator numbers confirm broader workflow friction across the operation, I am sticking with drivers to stay focused on my #1 problem hook and noting coordinator bottlenecks for later work.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** On the CSAT heatmap, drivers score 4.3 on Core Dispatch but drop much lower across areas like Compliance (2.8), Scheduling (1.9), and Reporting (1.1), while overall account health shows 4 of 5 citing accounts pointing to complexity as a churn reason and 31 minutes lost daily to manual workarounds. Together, these trends reinforce the urgency of my Module 1 Problem Hook—simplifying core workflows and removing friction so enterprise accounts don't churn—without requiring me to pivot away from my driver focus.
 
 ## Step 3 · Craft your hypothesis
-- **Qualitative evidence (Module 2): the specific friction for your persona:** _(not filled in)_
-- **Quantitative evidence (Module 3): the metric or data point that confirms the pain, with the number:** _(not filled in)_
-- **Persona: role, goal and the friction you confirmed:** _(not filled in)_
-- **Problem you are solving: one sentence on the friction this initiative removes:** _(not filled in)_
-- **Strategic outcome: the behavior change you expect, and how it maps to retention, revenue or churn:** _(not filled in)_
-- **Primary success metric: the leading indicator that tells you the gap is closing:** _(not filled in)_
-- **Guardrail metric: the metric that must not drop:** _(not filled in)_
-- **Decision window: how much time or data before you scale, pivot or kill:** _(not filled in)_
-- **Your full hypothesis sentence: name the metric, the persona and the outcome:** _(not filled in)_
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** Drivers have to tap through 3 screens just to mark a stop delivered (often in the rain with a package in one hand) and have resorted to texting dispatchers instead," while core daily actions like "Start Route" and "Report a Failed Delivery" sit 2–3 menus deep without a streamlined home screen.
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Drivers show 64% daily active usage on the high-friction Compliance Checklist and low CSAT scores on Compliance (2.8), Scheduling (1.9), and Reporting (1.1) versus 4.3 on Core Dispatch, alongside 31 minutes lost daily to manual workarounds (3.4x increase) and 4 of 5 citing accounts flagging complexity as a churn reason.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Field delivery driver whose goal is starting routes, logging deliveries, and reporting failed drops quickly and accurately on active routes, hindered by 3-tap delivery logging, core actions buried 2–3 menus deep, and bad-weather/one-handed usability pressure.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Over-engineered mobile workflows and buried daily actions force field delivery drivers through multi-screen, multi-menu steps—pushing them to text dispatch instead of completing stop actions directly in the app.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Drivers complete core stop and compliance actions directly in the mobile app with fewer steps and fewer off-platform text workarounds, helping protect frontline usability and enterprise account retention.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Increase in-app stop-completion/delivery-logging rate and reduction in average taps/time to mark a stop delivered (and/or shift from SMS dispatch check-ins to in-app updates).
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Core Dispatch CSAT (staying near/above 4.3), live-board/app stability (no spike in crashes or sync errors), and coordinator/manager visibility so speeding up driver actions does not break downstream tracking.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** Evaluate after a 2-week (or 2-sprint) pilot/rollout with active driver cohorts once minimum sample/stop thresholds are met, comparing against pre-launch baseline before scaling or iterating.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on qualitative research showing drivers tapping through 3 screens to mark a stop delivered—often in bad weather or with hands full—and digging 2–3 menus deep for core actions while texting dispatch instead, combined with M3 data showing 64% daily driver usage on the high-friction Compliance Checklist, low driver CSAT across Compliance (2.8), Scheduling (1.9), and Reporting (1.1), and 31 minutes lost daily to manual workarounds, I believe that streamlining core mobile stop and compliance actions into a faster, more accessible workflow for field delivery drivers will result in higher in-app completion and fewer off-platform text workarounds to support enterprise retention, as measured by a 25% increase in in-app stop completions  and 40% drop in SMS/manual stop workarounds. I will protect Core Dispatch CSAT (baseline 4.3) and app reliability/visibility, and will make a go/no-go decision after a 2-week / 2-sprint pilot window.
