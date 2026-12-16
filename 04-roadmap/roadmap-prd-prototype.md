@@ -17,4 +17,4 @@
 ## Generate your interactive roadmap
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** B1 (One-Click Compliance Checklist), B6 (Driver Alert Notifications), and B5 (Step Progress Indicator) — together they cut daily compliance friction, replace off-platform SMS check-ins with real-time alerts, and clarify multi-step navigation within our 4-week pilot capacity.
 - **What I cut, and the “no” I’m protecting the scope from:** I cut B7 (Contextual AI ETA Display) and B8 (Fleet Analytics Manager View) to protect our 2-engineer, 4-week pilot from Sales-driven executive reporting and low-adoption AI clutter (11% driver usage) that won't reduce frontline taps or SMS workarounds.
-- **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/bwite11/pm-final-project/blob/main/04-roadmap/velocity-roadmap.png]https://github.com/bwite11/pm-final-project/blob/main/04-roadmap/velocity-roadmap.png
+- **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/bwite11/pm-final-project/blob/main/04-roadmap/velocity-roadmap.png
