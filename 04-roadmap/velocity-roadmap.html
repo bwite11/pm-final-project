@@ -6,153 +6,323 @@
   <title>RouteLogic Velocity — Interactive Feature Roadmap</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --card: #0b1220;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --now: #10b981;
-      --next: #3b82f6;
-      --later: #a855f7;
-      --cut: #ef4444;
-      --qw-bg: rgba(16, 185, 129, 0.16);
-      --qw-text: #34d399;
-      --mp-bg: rgba(59, 130, 246, 0.16);
-      --mp-text: #60a5fa;
-      --fi-bg: rgba(168, 85, 247, 0.16);
-      --fi-text: #c084fc;
-      --ts-bg: rgba(239, 68, 68, 0.16);
-      --ts-text: #f87171;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+
+      /* Lane colors */
+      --now-color: #059669;
+      --now-bg: #ecfdf5;
+      --now-border: #a7f3d0;
+
+      --next-color: #2563eb;
+      --next-bg: #eff6ff;
+      --next-border: #bfdbfe;
+
+      --later-color: #7c3aed;
+      --later-bg: #f5f3ff;
+      --later-border: #ddd6fe;
+
+      --cut-color: #dc2626;
+      --cut-bg: #fef2f2;
+      --cut-border: #fecaca;
+
+      /* Quadrant badges */
+      --qw-bg: #dcfce7;
+      --qw-text: #166534;
+      --mp-bg: #dbeafe;
+      --mp-text: #1e40af;
+      --fi-bg: #fef9c3;
+      --fi-text: #854d0e;
+      --ts-bg: #fee2e2;
+      --ts-text: #991b1b;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 28px 24px 48px;
       line-height: 1.5;
+      padding: 24px 20px 60px;
     }
 
-    .container { max-width: 1280px; margin: 0 auto; }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
 
-    header {
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .eyebrow {
-      font-size: 12px;
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--now);
-      margin-bottom: 4px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
-    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
 
-    .controls {
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .meta-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
-    .filter-btn {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
+    .pill {
       font-size: 12px;
       font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Strategic Anchors Bar */
+    .anchors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .anchor-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .anchor-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+
+    .anchor-text {
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .filter-btn:hover { border-color: #64748b; }
-    .filter-btn.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+    .filter-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
 
-    .anchors {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      background: var(--panel);
+    .filter-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 24px;
+      background: var(--surface);
       font-size: 13px;
+      color: var(--text);
+      min-width: 220px;
+      outline: none;
     }
 
-    .anchor-item span {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 2px;
-      font-weight: 600;
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    .board {
+    /* Lanes */
+    .lanes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
+      align-items: start;
       margin-bottom: 24px;
     }
 
-    @media (max-width: 960px) {
-      .board { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) {
+      .lanes-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .lane {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
 
     .lane-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    .lane-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .dot-now { background: var(--now); }
-    .dot-next { background: var(--next); }
-    .dot-later { background: var(--later); }
-    .dot-cut { background: var(--cut); }
+    .lane-now .lane-header {
+      background: var(--now-bg);
+      border-bottom-color: var(--now-border);
+    }
+    .lane-next .lane-header {
+      background: var(--next-bg);
+      border-bottom-color: var(--next-border);
+    }
+    .lane-later .lane-header {
+      background: var(--later-bg);
+      border-bottom-color: var(--later-border);
+    }
 
-    .lane-meta { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .lane-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
 
-    .card {
-      background: var(--card);
+    .lane-now .lane-title { color: var(--now-color); }
+    .lane-next .lane-title { color: var(--next-color); }
+    .lane-later .lane-title { color: var(--later-color); }
+
+    .lane-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .lane-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      color: var(--text);
     }
 
-    .card:hover { transform: translateY(-2px); border-color: #64748b; }
-    .card.hidden { display: none; }
+    .lane-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 110px;
+    }
+
+    /* Feature Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .card.override {
+      border-left: 4px solid var(--now-color);
+    }
 
     .card-top {
       display: flex;
@@ -164,17 +334,18 @@
 
     .card-id {
       font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background: #1e293b;
-      padding: 2px 8px;
-      border-radius: 6px;
+      font-weight: 800;
+      color: var(--text-subtle);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
     }
 
     .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -184,301 +355,609 @@
     .badge-fi { background: var(--fi-bg); color: var(--fi-text); }
     .badge-ts { background: var(--ts-bg); color: var(--ts-text); }
 
-    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-    .card p { font-size: 13px; color: #cbd5e1; }
-
-    .scores {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed #1e293b;
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
     }
 
+    .card-rationale {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .scores {
+      display: flex;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .score-val {
+      color: var(--text);
+    }
+
+    .override-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--now-color);
+      background: var(--now-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Cut List */
     .cut-section {
-      background: rgba(239, 68, 68, 0.06);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--cut-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .cut-header {
+      background: var(--cut-bg);
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--cut-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .cut-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--cut-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cut-sub {
+      font-size: 12px;
+      color: #7f1d1d;
+    }
+
+    .cut-toggle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cut-color);
+      background: #ffffff;
+      border: 1px solid var(--cut-border);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .cut-grid {
+      padding: 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 12px;
-      margin-top: 12px;
     }
 
+    .cut-grid.collapsed {
+      display: none;
+    }
+
+    .empty-state {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      text-align: center;
+      padding: 24px 12px;
+      font-style: italic;
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(15, 23, 42, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 1000;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--surface);
+      border-radius: var(--radius);
       max-width: 520px;
       width: 100%;
-      padding: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
     }
 
-    .modal-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
       margin-bottom: 12px;
     }
 
-    .close-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 4px 10px;
-      cursor: pointer;
-      font-size: 13px;
+    .modal-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
     }
 
-    .modal-body p { font-size: 14px; color: #e2e8f0; margin-bottom: 12px; }
-    .modal-meta {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+    .modal-box-text {
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text);
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 22px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <div class="eyebrow">RouteLogic Velocity · Product Roadmap</div>
-        <h1>Dynamic Feature Roadmap</h1>
-        <p class="subtitle">Team: 2 Engineers + 1 Designer + 1 CS Lead · Scope: 4-Week Pilot across 3 Enterprise Accounts</p>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <span class="brand-tag">Scenario B · B2B Logistics</span>
+          <h1>RouteLogic Velocity — Feature Roadmap</h1>
+          <p class="subtitle">Evidence-backed prioritization focused on post-assignment coordinator speed and frontline sync stability.</p>
+        </div>
+        <div class="meta-pills">
+          <span class="pill">Team: 2 engineers · 1 designer · 1 CS lead</span>
+          <span class="pill">Pilot: 4 weeks · 3 accounts</span>
+        </div>
       </div>
-      <div class="controls" aria-label="Filter by quadrant">
-        <button class="filter-btn active" data-filter="all">All Features (10)</button>
-        <button class="filter-btn" data-filter="qw">Quick Wins</button>
-        <button class="filter-btn" data-filter="mp">Major Projects</button>
-        <button class="filter-btn" data-filter="fi">Fill-Ins</button>
-        <button class="filter-btn" data-filter="ts">Cut / Time Sinkers</button>
+
+      <div class="anchors-grid">
+        <div class="anchor-box">
+          <div class="anchor-label">Persona</div>
+          <div class="anchor-text">Dispatch/Ops Coordinator managing routes, compliance checks, shift handoffs, and driver sync.</div>
+        </div>
+        <div class="anchor-box">
+          <div class="anchor-label">Primary Success Metric</div>
+          <div class="anchor-text">+25%–35% post-assignment workflow completion &amp; matching drop in the 11.6-min compliance gap.</div>
+        </div>
+        <div class="anchor-box">
+          <div class="anchor-label">Moment of Misery</div>
+          <div class="anchor-text">69% abandonment after route assignment; Compliance (11.6m gap, 2.2 CSAT), Handoff (6.8m), Report (6.7m).</div>
+        </div>
+        <div class="anchor-box">
+          <div class="anchor-label">Guardrails</div>
+          <div class="anchor-text">Core Dispatch CSAT ≥ 4.0 (4.1 base), Live Dispatch Board 91%, Route Optimizer 85%.</div>
+        </div>
       </div>
     </header>
 
-    <section class="anchors">
-      <div class="anchor-item"><span>Primary Persona</span>Field Delivery Driver (Mobile App)</div>
-      <div class="anchor-item"><span>Moment of Misery</span>3-tap delivery & buried actions pushing SMS workarounds</div>
-      <div class="anchor-item"><span>Primary Metric</span>+25% in-app stop completions / -40% SMS workarounds</div>
-      <div class="anchor-item"><span>Guardrail</span>Core Dispatch CSAT ≥ 4.3 & live-board stability</div>
-    </section>
+    <!-- Controls -->
+    <div class="toolbar">
+      <div class="filter-group" id="filters">
+        <span class="filter-label">Filter quadrant:</span>
+        <button class="filter-btn active" data-filter="all">All (10)</button>
+        <button class="filter-btn" data-filter="Quick Win">Quick Wins</button>
+        <button class="filter-btn" data-filter="Major Project">Major Projects</button>
+        <button class="filter-btn" data-filter="Fill-In">Fill-Ins</button>
+        <button class="filter-btn" data-filter="Time Sinker">Time Sinkers</button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search features, IDs, or rationale..." />
+    </div>
 
-    <main class="board">
-      <!-- NOW LANE -->
-      <section class="lane">
+    <!-- Now / Next / Later Lanes -->
+    <div class="lanes-grid">
+      <section class="lane lane-now">
         <div class="lane-header">
-          <div class="lane-title"><span class="dot dot-now"></span> NOW</div>
-          <div class="lane-meta">4-Week Pilot Sprint</div>
+          <div>
+            <div class="lane-title">NOW</div>
+            <div class="lane-sub">Pilot (4 weeks, 3 accounts)</div>
+          </div>
+          <span class="lane-count" id="count-NOW">0</span>
         </div>
-
-        <article class="card" data-quadrant="qw" data-lane="NOW (4-Week Pilot)" data-origin="M3 Data" data-score="Value 5 / Effort 2">
-          <div class="card-top">
-            <span class="card-id">B1</span>
-            <span class="badge badge-qw">Quick Win</span>
-          </div>
-          <h3>One-Click Compliance Checklist</h3>
-          <p>Collapses the high-friction compliance step (64% daily driver usage, 2.8 CSAT) into a smart pre-filled form.</p>
-          <div class="scores"><span>Value: 5/5</span><span>Effort: 2/5</span></div>
-        </article>
-
-        <article class="card" data-quadrant="qw" data-lane="NOW (4-Week Pilot)" data-origin="M2 Interview (Overridden ↑)" data-score="Value 5 / Effort 2">
-          <div class="card-top">
-            <span class="card-id">B6</span>
-            <span class="badge badge-qw">Quick Win</span>
-          </div>
-          <h3>Driver Alert Notifications</h3>
-          <p>Pushes real-time route changes and compliance flags directly to drivers, replacing manual SMS/WhatsApp check-ins.</p>
-          <div class="scores"><span>Value: 5/5</span><span>Effort: 2/5</span></div>
-        </article>
-
-        <article class="card" data-quadrant="qw" data-lane="NOW (4-Week Pilot)" data-origin="M3 Funnel (Overridden ↑)" data-score="Value 4 / Effort 1">
-          <div class="card-top">
-            <span class="card-id">B5</span>
-            <span class="badge badge-qw">Quick Win</span>
-          </div>
-          <h3>Step Progress Indicator</h3>
-          <p>Gives clear visual progress through core workflow steps so drivers stay oriented without digging through nested menus.</p>
-          <div class="scores"><span>Value: 4/5</span><span>Effort: 1/5</span></div>
-        </article>
+        <div class="lane-body" id="lane-NOW"></div>
       </section>
 
-      <!-- NEXT LANE -->
-      <section class="lane">
+      <section class="lane lane-next">
         <div class="lane-header">
-          <div class="lane-title"><span class="dot dot-next"></span> NEXT</div>
-          <div class="lane-meta">Following 1–2 Sprints</div>
+          <div>
+            <div class="lane-title">NEXT</div>
+            <div class="lane-sub">GA Release (weeks 5–8)</div>
+          </div>
+          <span class="lane-count" id="count-NEXT">0</span>
         </div>
-
-        <article class="card" data-quadrant="mp" data-lane="NEXT (Following 1–2 Sprints)" data-origin="M3 Data" data-score="Value 4 / Effort 3">
-          <div class="card-top">
-            <span class="card-id">B2</span>
-            <span class="badge badge-mp">Major Project</span>
-          </div>
-          <h3>Smart Daily Report Auto-Fill</h3>
-          <p>Addresses low Driver Reporting CSAT (1.1) by pre-populating end-of-shift reports for one-tap review and submission.</p>
-          <div class="scores"><span>Value: 4/5</span><span>Effort: 3/5</span></div>
-        </article>
-
-        <article class="card" data-quadrant="mp" data-lane="NEXT (Following 1–2 Sprints)" data-origin="M2 Journey" data-score="Value 3 / Effort 4">
-          <div class="card-top">
-            <span class="card-id">B4</span>
-            <span class="badge badge-mp">Major Project</span>
-          </div>
-          <h3>Mobile-First Coordinator Dashboard</h3>
-          <p>Streamlines coordinator dispatch, compliance, and handoff into 2 taps once the 4-week driver pilot validates core speed.</p>
-          <div class="scores"><span>Value: 3/5</span><span>Effort: 4/5</span></div>
-        </article>
+        <div class="lane-body" id="lane-NEXT"></div>
       </section>
 
-      <!-- LATER LANE -->
-      <section class="lane">
+      <section class="lane lane-later">
         <div class="lane-header">
-          <div class="lane-title"><span class="dot dot-later"></span> LATER</div>
-          <div class="lane-meta">Backlog</div>
+          <div>
+            <div class="lane-title">LATER</div>
+            <div class="lane-sub">Backlog</div>
+          </div>
+          <span class="lane-count" id="count-LATER">0</span>
         </div>
-
-        <article class="card" data-quadrant="fi" data-lane="LATER (Backlog)" data-origin="M2 UXR" data-score="Value 3 / Effort 3">
-          <div class="card-top">
-            <span class="card-id">B3</span>
-            <span class="badge badge-fi">Fill-In</span>
-          </div>
-          <h3>Shift Handoff Wizard</h3>
-          <p>Guided end-of-shift handoff flow saving ~6.8 min/day, sequenced after active mid-route stop and compliance improvements.</p>
-          <div class="scores"><span>Value: 3/5</span><span>Effort: 3/5</span></div>
-        </article>
-
-        <article class="card" data-quadrant="fi" data-lane="LATER (Backlog)" data-origin="Legal / CS" data-score="Value 2 / Effort 2">
-          <div class="card-top">
-            <span class="card-id">B9</span>
-            <span class="badge badge-fi">Fill-In</span>
-          </div>
-          <h3>Compliance Audit Trail Export</h3>
-          <p>One-click PDF export for regulatory audits; helpful for Legal/CS teams but does not reduce active-route driver taps.</p>
-          <div class="scores"><span>Value: 2/5</span><span>Effort: 2/5</span></div>
-        </article>
-
-        <article class="card" data-quadrant="fi" data-lane="LATER (Backlog)" data-origin="CS" data-score="Value 2 / Effort 2">
-          <div class="card-top">
-            <span class="card-id">B10</span>
-            <span class="badge badge-fi">Fill-In</span>
-          </div>
-          <h3>In-App Coordinator Training</h3>
-          <p>Guided onboarding for new coordinators, secondary to removing underlying workflow friction for experienced daily staff.</p>
-          <div class="scores"><span>Value: 2/5</span><span>Effort: 2/5</span></div>
-        </article>
+        <div class="lane-body" id="lane-LATER"></div>
       </section>
-    </main>
+    </div>
 
-    <!-- CUT LIST -->
+    <!-- Cut List -->
     <section class="cut-section">
-      <div class="lane-header" style="border-color: rgba(239,68,68,0.3);">
-        <div class="lane-title"><span class="dot dot-cut"></span> CUT LIST — Out of Scope</div>
-        <div class="lane-meta">Protecting the 4-Week Pilot from Scope Creep</div>
-      </div>
-
-      <div class="cut-grid">
-        <article class="card" data-quadrant="ts" data-lane="CUT LIST" data-origin="M3 Adoption (Overridden ↓)" data-score="Value 1 / Effort 4">
-          <div class="card-top">
-            <span class="card-id">B7</span>
-            <span class="badge badge-ts">Time Sinker</span>
+      <div class="cut-header" id="cutHeader">
+        <div>
+          <div class="cut-title">
+            <span>Cut List</span>
+            <span class="lane-count" id="count-CUT">0</span>
           </div>
-          <h3>Contextual AI ETA Display</h3>
-          <p>Only 11% driver adoption and 2.1 CSAT; adds interface clutter without speeding up stop completion.</p>
-          <div class="scores"><span>Value: 1/5</span><span>Effort: 4/5</span></div>
-        </article>
-
-        <article class="card" data-quadrant="ts" data-lane="CUT LIST" data-origin="Sales Request (Overridden ↓)" data-score="Value 1 / Effort 4">
-          <div class="card-top">
-            <span class="card-id">B8</span>
-            <span class="badge badge-ts">Time Sinker</span>
-          </div>
-          <h3>Fleet Analytics Manager View</h3>
-          <p>Sales-requested executive dashboard for managers (already 4.5 Reporting CSAT) that distracts our 2-engineer pilot from frontline speed.</p>
-          <div class="scores"><span>Value: 1/5</span><span>Effort: 4/5</span></div>
-        </article>
+          <div class="cut-sub">Items intentionally deprioritized to protect the 4-week pilot scope and Core Dispatch stability.</div>
+        </div>
+        <span class="cut-toggle" id="cutToggle">Hide</span>
       </div>
+      <div class="cut-grid" id="lane-CUT"></div>
     </section>
+
+    <p class="footer-note">Click any feature card to inspect details, origin, scoring, and override notes.</p>
   </div>
 
-  <!-- Interactive Card Detail Modal -->
+  <!-- Detail Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-header">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
         <div>
-          <div class="eyebrow" id="modalLane">LANE</div>
-          <h2 id="modalTitle" style="font-size: 19px;">Feature Title</h2>
+          <span class="card-id" id="modalId"></span>
+          <span class="badge" id="modalBadge" style="margin-left: 6px;"></span>
+          <h2 class="modal-title" id="modalTitle"></h2>
         </div>
-        <button class="close-btn" id="closeModal">Close</button>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
       </div>
-      <div class="modal-body">
-        <p id="modalDesc"></p>
-        <div class="modal-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-box">
+        <div class="modal-box-label">Prioritization Rationale</div>
+        <div class="modal-box-text" id="modalRationale"></div>
+      </div>
+
+      <div class="modal-box" id="modalOverrideBox" style="display: none; background: var(--now-bg); border-color: var(--now-border);">
+        <div class="modal-box-label" style="color: var(--now-color);">PM Override Note</div>
+        <div class="modal-box-text" id="modalOverride"></div>
+      </div>
+
+      <div class="modal-stats">
+        <div class="stat">
+          <div class="stat-label">Value</div>
+          <div class="stat-value" id="modalValue"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Effort</div>
+          <div class="stat-value" id="modalEffort"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Origin</div>
+          <div class="stat-value" id="modalOrigin" style="font-size: 13px; margin-top: 5px;"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
+    const features = [
+      {
+        id: "B1",
+        name: "One-Click Compliance Checklist",
+        description: "Collapse the 14.6-min compliance step into a smart pre-filled form.",
+        origin: "M3 Data",
+        value: 5,
+        effort: 2,
+        quadrant: "Quick Win",
+        lane: "NOW",
+        rationale: "Directly attacks the 11.6-minute compliance gap and 2.2 CSAT bottleneck with a pre-filled form rather than a backend rewrite."
+      },
+      {
+        id: "B3",
+        name: "Shift Handoff Wizard",
+        description: "Guided handoff flow, saves ~6.8 min/day.",
+        origin: "M2 UXR",
+        value: 4,
+        effort: 2,
+        quadrant: "Quick Win",
+        lane: "NOW",
+        rationale: "Directly addresses the 6.8-minute handoff gap and 31% completion cliff so coordinators stay in-app instead of texting."
+      },
+      {
+        id: "B6",
+        name: "Driver Alert Notifications",
+        description: "Push alerts on route changes and compliance flags.",
+        origin: "M2 Interview",
+        value: 4,
+        effort: 2,
+        quadrant: "Quick Win",
+        lane: "NOW",
+        override: "Overridden from Value 3 to Value 4. Snapshot 2 alone made B6 look secondary to compliance forms, but M2 dispatch/sync notes show 8–15 minute route reassignment delays without push alerts—plus 20–60 minute status lags—force teams onto WhatsApp and texts.",
+        rationale: "Overridden from Value 3 to 4 because 8–15 minute reassignment delays without push alerts—and 20–60 minute status lags—force teams onto WhatsApp and texts."
+      },
+      {
+        id: "B2",
+        name: "Smart Daily Report Auto-Fill",
+        description: "AI auto-populates the daily report; review & submit in one click.",
+        origin: "M3 Data",
+        value: 4,
+        effort: 3,
+        quadrant: "Major Project",
+        lane: "NEXT",
+        rationale: "Targets the end-of-workflow reporting drag (6.7-min gap) that compounds post-assignment abandonment, though AI review/accuracy adds real scope to a 4-week pilot."
+      },
+      {
+        id: "B5",
+        name: "Step Progress Indicator",
+        description: "Show where you are in the dispatch workflow.",
+        origin: "M3 Funnel",
+        value: 2,
+        effort: 1,
+        quadrant: "Fill-In",
+        lane: "LATER",
+        rationale: "Cheap UI clarity that slightly reduces confusion, but visibility alone won't fix a 69% abandonment rate or an 11.6-minute compliance gap."
+      },
+      {
+        id: "B9",
+        name: "Compliance Audit Trail Export",
+        description: "One-click PDF for regulatory audits.",
+        origin: "Legal/CS",
+        value: 2,
+        effort: 2,
+        quadrant: "Fill-In",
+        lane: "LATER",
+        rationale: "Useful for Legal/CS escalations, but exporting PDFs after the fact does not speed up or complete daily compliance checks."
+      },
+      {
+        id: "B10",
+        name: "In-App Coordinator Training",
+        description: "Guided onboarding for new Coordinators.",
+        origin: "CS",
+        value: 2,
+        effort: 2,
+        quadrant: "Fill-In",
+        lane: "LATER",
+        rationale: "Can help ramp new hires over time, yet onboarding tours will not rescue veteran coordinators from an 11.6-minute compliance slog."
+      },
+      {
+        id: "B4",
+        name: "Mobile-First Coordinator Dashboard",
+        description: "Core dispatch/compliance/handoff in 2 taps.",
+        origin: "M2 Journey",
+        value: 2,
+        effort: 4,
+        quadrant: "Time Sinker",
+        lane: "CUT",
+        rationale: "Coordinators are desk/ops-anchored around core dispatch boards, so rebuilding multi-step workflows on mobile risks scope creep and guardrail regressions."
+      },
+      {
+        id: "B7",
+        name: "Contextual AI ETA Display",
+        description: "Surface predictive ETA inline (current adoption 11%).",
+        origin: "M3 Adoption",
+        value: 1,
+        effort: 4,
+        quadrant: "Time Sinker",
+        lane: "CUT",
+        rationale: "High complexity for a headline feature with 11% adoption that does nothing to shrink the compliance or handoff time gaps."
+      },
+      {
+        id: "B8",
+        name: "Fleet Analytics Manager View",
+        description: "Exec dashboard with drill-down.",
+        origin: "Sales",
+        value: 1,
+        effort: 4,
+        quadrant: "Time Sinker",
+        lane: "CUT",
+        rationale: "Serves leadership reporting (already high CSAT at 4.5 for managers) rather than coordinator workflow abandonment or frontline retention risk."
+      }
+    ];
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          if (filter === 'all' || card.dataset.quadrant === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+    const badgeClass = {
+      "Quick Win": "badge-qw",
+      "Major Project": "badge-mp",
+      "Fill-In": "badge-fi",
+      "Time Sinker": "badge-ts"
+    };
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function render() {
+      const lanes = { NOW: [], NEXT: [], LATER: [], CUT: [] };
+
+      features.forEach(item => {
+        const matchesFilter = activeFilter === "all" || item.quadrant === activeFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.id.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.rationale.toLowerCase().includes(q) ||
+          item.origin.toLowerCase().includes(q) ||
+          item.quadrant.toLowerCase().includes(q);
+
+        if (matchesFilter && matchesSearch) {
+          lanes[item.lane].push(item);
+        }
+      });
+
+      ["NOW", "NEXT", "LATER", "CUT"].forEach(laneKey => {
+        const container = document.getElementById(`lane-${laneKey}`);
+        const countEl = document.getElementById(`count-${laneKey}`);
+        const items = lanes[laneKey];
+        countEl.textContent = items.length;
+
+        if (items.length === 0) {
+          container.innerHTML = `<div class="empty-state">No matching features in ${laneKey}.</div>`;
+          return;
+        }
+
+        container.innerHTML = items.map(item => `
+          <article class="card ${item.override ? "override" : ""}" data-id="${item.id}">
+            <div class="card-top">
+              <span class="card-id">${item.id}</span>
+              <span class="badge ${badgeClass[item.quadrant]}">${item.quadrant}</span>
+            </div>
+            <h3 class="card-title">${item.name}</h3>
+            <p class="card-rationale">${item.rationale}</p>
+            <div class="card-meta">
+              <div class="scores">
+                <span>Value <span class="score-val">${item.value}/5</span></span>
+                <span>Effort <span class="score-val">${item.effort}/5</span></span>
+              </div>
+              ${item.override ? `<span class="override-pill">Override</span>` : `<span>${item.origin}</span>`}
+            </div>
+          </article>
+        `).join("");
+      });
+
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          const item = features.find(f => f.id === card.dataset.id);
+          if (item) openModal(item);
         });
       });
+    }
+
+    function openModal(item) {
+      document.getElementById("modalId").textContent = item.id;
+      const badge = document.getElementById("modalBadge");
+      badge.textContent = item.quadrant;
+      badge.className = `badge ${badgeClass[item.quadrant]}`;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDesc").textContent = item.description;
+      document.getElementById("modalRationale").textContent = item.rationale;
+      document.getElementById("modalValue").textContent = `${item.value}/5`;
+      document.getElementById("modalEffort").textContent = `${item.effort}/5`;
+      document.getElementById("modalOrigin").textContent = item.origin;
+
+      const overrideBox = document.getElementById("modalOverrideBox");
+      if (item.override) {
+        overrideBox.style.display = "block";
+        document.getElementById("modalOverride").textContent = item.override;
+      } else {
+        overrideBox.style.display = "none";
+      }
+
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
     });
 
-    const backdrop = document.getElementById('modalBackdrop');
-    const closeModal = document.getElementById('closeModal');
-
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        const id = card.querySelector('.card-id').textContent;
-        const title = card.querySelector('h3').textContent;
-        const desc = card.querySelector('p').textContent;
-        document.getElementById('modalLane').textContent = `${id} · ${card.dataset.lane}`;
-        document.getElementById('modalTitle').textContent = title;
-        document.getElementById('modalDesc').textContent = desc;
-        document.getElementById('modalMeta').textContent = `Score: ${card.dataset.score} · Origin: ${card.dataset.origin}`;
-        backdrop.classList.add('open');
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
       });
     });
 
-    closeModal.addEventListener('click', () => backdrop.classList.remove('open'));
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) backdrop.classList.remove('open');
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      render();
     });
+
+    const cutGrid = document.getElementById("lane-CUT");
+    const cutToggle = document.getElementById("cutToggle");
+    document.getElementById("cutHeader").addEventListener("click", () => {
+      const collapsed = cutGrid.classList.toggle("collapsed");
+      cutToggle.textContent = collapsed ? "Show" : "Hide";
+    });
+
+    render();
   </script>
 </body>
 </html>
